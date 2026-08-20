@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+    <!-- 关键：viewport-fit=cover 支持 iPad 刘海/Home bar 安全区域，minimum-scale 防止双击缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, minimum-scale=1.0, maximum-scale=1.0" />
+    <!-- PWA / 添加到主屏幕 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- 防 FOUC：在 React 加载前同步主题 -->
+    <script>
+      (function () {
+        // 深色模式
+        var pref = localStorage.getItem('zc_theme') || 'system';
+        var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('dark');
+        // 主题色
+        var color = localStorage.getItem('zc_color');
+        if (color && color !== 'blue') document.documentElement.setAttribute('data-color-theme', color);
+        // 字体大小
+        var fontSize = localStorage.getItem('zc_font');
+        if (fontSize && fontSize !== 'md') document.documentElement.setAttribute('data-font-size', fontSize);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
